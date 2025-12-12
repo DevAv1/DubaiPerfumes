@@ -1,0 +1,56 @@
+// Color Palette - Dubai Luxury Theme
+$black: #0a0a0a;
+$black-soft: #1a1a1a;
+$gold: #d4af37;
+$gold-light: #e6c860;
+$gold-dark: #b8962f;
+$cream: #f5f0e8;
+$cream-soft: #ede5d8;
+
+// Typography
+$font-display: 'Playfair Display', serif;
+$font-body: 'Cormorant Garamond', 'Georgia', serif;
+$font-ui: 'Outfit', sans-serif;
+
+// Breakpoints
+$mobile: 480px;
+$tablet: 768px;
+$desktop: 1024px;
+$wide: 1400px;
+
+// Mixins
+@mixin mobile {
+  @media (max-width: $mobile) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: $tablet) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (max-width: $desktop) {
+    @content;
+  }
+}
+
+// Transitions
+$transition-fast: 0.2s ease;
+$transition-normal: 0.3s ease;
+$transition-slow: 0.4s ease;
+
+// Gold gradient
+@mixin gold-gradient {
+  background: linear-gradient(90deg, transparent, $gold, transparent);
+}
+
+// Card style
+@mixin card-style {
+  background: linear-gradient(145deg, $black-soft, $black);
+  border: 1px solid rgba($gold, 0.15);
+  border-radius: 4px;
+}
+

@@ -1,0 +1,187 @@
+@use '../styles/variables' as *;
+
+.product-card {
+  @include card-style;
+  overflow: hidden;
+  position: relative;
+  transition: all $transition-slow;
+
+  &:hover {
+    transform: translateY(-8px);
+    border-color: rgba($gold, 0.4);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba($gold, 0.1);
+
+    .card-corner {
+      opacity: 0.6;
+    }
+
+    .product-image {
+      transform: scale(1.08);
+    }
+  }
+}
+
+.card-corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: $gold;
+  opacity: 0;
+  transition: opacity $transition-normal;
+
+  &.top-left {
+    top: 8px;
+    left: 8px;
+    border-top: 1px solid;
+    border-left: 1px solid;
+  }
+
+  &.top-right {
+    top: 8px;
+    right: 8px;
+    border-top: 1px solid;
+    border-right: 1px solid;
+  }
+
+  &.bottom-left {
+    bottom: 8px;
+    left: 8px;
+    border-bottom: 1px solid;
+    border-left: 1px solid;
+  }
+
+  &.bottom-right {
+    bottom: 8px;
+    right: 8px;
+    border-bottom: 1px solid;
+    border-right: 1px solid;
+  }
+}
+
+.product-image-container {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.product-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 1rem;
+}
+
+.product-category {
+  background: rgba($gold, 0.9);
+  color: $black;
+  padding: 0.3rem 0.8rem;
+  font-family: $font-ui;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.product-info {
+  padding: 1.5rem;
+}
+
+.product-brand {
+  font-family: $font-ui;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: $gold;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.product-name {
+  font-family: $font-display;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: $cream;
+  margin: 0.5rem 0;
+}
+
+.product-description {
+  font-family: $font-body;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: $cream;
+  opacity: 0.7;
+  margin-bottom: 1rem;
+  min-height: 3.2rem;
+}
+
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-top: 1px solid rgba($gold, 0.1);
+  margin-bottom: 1rem;
+}
+
+.product-size {
+  font-family: $font-ui;
+  font-size: 0.85rem;
+  color: $cream;
+  opacity: 0.6;
+}
+
+.product-price {
+  font-family: $font-display;
+  font-size: 1.4rem;
+  color: $gold;
+}
+
+.add-to-cart-btn {
+  width: 100%;
+  padding: 1rem;
+  background: transparent;
+  border: 1px solid $gold;
+  color: $gold;
+  font-family: $font-body;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all $transition-normal;
+
+  &:hover {
+    background: $gold;
+    color: $black;
+
+    .btn-icon {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.btn-icon {
+  font-size: 0.8rem;
+  transition: transform $transition-normal;
+}
+

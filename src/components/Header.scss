@@ -1,0 +1,248 @@
+@use '../styles/variables' as *;
+
+.header {
+  background: linear-gradient(180deg, $black 0%, $black-soft 100%);
+  padding: 1rem 1.5rem 0.75rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba($gold, 0.2);
+
+  @include tablet {
+    padding: 0.75rem 1rem 0.5rem;
+  }
+}
+
+.header-container {
+  max-width: $wide;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+  flex-shrink: 0;
+
+  @include mobile {
+    gap: 0.5rem;
+  }
+}
+
+.logo-icon {
+  font-size: 2rem;
+  color: $gold;
+  animation: shimmer 3s ease-in-out infinite;
+
+  @include tablet {
+    font-size: 1.5rem;
+  }
+
+  @include mobile {
+    font-size: 1.25rem;
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.logo-text {
+  h1 {
+    font-family: $font-display;
+    font-size: 1.75rem;
+    font-weight: 400;
+    letter-spacing: 0.4em;
+    color: $gold;
+    margin: 0;
+    line-height: 1;
+
+    @include tablet {
+      font-size: 1.3rem;
+      letter-spacing: 0.3em;
+    }
+
+    @include mobile {
+      font-size: 1.1rem;
+      letter-spacing: 0.2em;
+    }
+  }
+}
+
+.logo-subtitle {
+  font-family: $font-body;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: $cream;
+  text-transform: uppercase;
+  opacity: 0.8;
+  display: block;
+
+  @include tablet {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+
+  @include tablet {
+    gap: 0.75rem;
+  }
+
+  @include mobile {
+    gap: 0.5rem;
+  }
+}
+
+.nav-link {
+  font-family: $font-body;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: $cream;
+  text-decoration: none;
+  text-transform: uppercase;
+  padding: 0.4rem 0.75rem;
+  position: relative;
+  transition: color $transition-normal;
+  white-space: nowrap;
+
+  @include tablet {
+    font-size: 0.9rem;
+    padding: 0.3rem 0.5rem;
+    letter-spacing: 0.08em;
+  }
+
+  @include mobile {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.4rem;
+    letter-spacing: 0.05em;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 1px;
+    background: $gold;
+    transition: all $transition-normal;
+    transform: translateX(-50%);
+  }
+
+  &:hover,
+  &.active {
+    color: $gold;
+
+    &::after {
+      width: 80%;
+    }
+  }
+}
+
+.cart-link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  @include mobile {
+    // On mobile, show only the cart icon
+    .cart-text {
+      display: none;
+    }
+  }
+}
+
+.cart-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  svg {
+    width: 20px;
+    height: 20px;
+
+    @include tablet {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: $gold;
+  color: $black;
+  font-size: 0.65rem;
+  font-weight: 600;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $font-ui;
+
+  @include mobile {
+    top: -6px;
+    right: -6px;
+    width: 14px;
+    height: 14px;
+    font-size: 0.6rem;
+  }
+}
+
+.header-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+
+  @include tablet {
+    margin-top: 0.5rem;
+    gap: 0.75rem;
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.gold-line {
+  height: 1px;
+  width: 80px;
+  @include gold-gradient;
+
+  @include tablet {
+    width: 50px;
+  }
+}
+
+.decoration-symbol {
+  color: $gold;
+  font-size: 0.7rem;
+  opacity: 0.8;
+
+  @include tablet {
+    font-size: 0.6rem;
+  }
+}
+
